@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小游戏合集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f4ef;
+      --ink: #20242a;
+      --muted: #667085;
+      --panel: #ffffff;
+      --line: #d8dde5;
+      --green: #24744f;
+      --green-dark: #14543a;
+      --gold: #d9a441;
+      --black: #17191d;
+      --white: #f7f7f2;
+      --blue: #2f5f9f;
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    button,
+    select {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 0 12px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.primary {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .view {
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .hub,
+    .difficulty {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      display: grid;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .game-grid,
+    .difficulty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .game-card,
+    .difficulty-card {
+      min-height: 132px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .game-card strong,
+    .difficulty-card strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .game-card span,
+    .difficulty-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .game-mark {
+      display: block;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--green-dark);
+      background: linear-gradient(90deg, var(--black) 50%, var(--white) 50%);
+      box-shadow: 0 8px 20px rgba(24, 36, 45, 0.14);
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    .board-wrap {
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+    }
+
+    .topbar {
+      width: min(100%, 720px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar h1 {
+      font-size: 28px;
+      min-width: 0;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 20px;
+      text-align: right;
+    }
+
+    .board {
+      width: min(100%, 720px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      border: 2px solid var(--green-dark);
+      background: var(--green-dark);
+      box-shadow: 0 16px 36px rgba(24, 36, 45, 0.18);
+      overflow: hidden;
+    }
+
+    .cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid rgba(12, 44, 30, 0.85);
+      border-radius: 0;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      line-height: 0;
+      cursor: default;
+      appearance: none;
+      transition: background-color 160ms ease;
+    }
+
+    .cell.legal {
+      cursor: pointer;
+    }
+
+    .cell.legal::after {
+      content: "";
+      width: 20%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.85;
+    }
+
+    .disc {
+      position: relative;
+      z-index: 1;
+      width: 76%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.25), 0 5px 12px rgba(0, 0, 0, 0.28);
+      animation: disc-pop 180ms ease-out;
+    }
+
+    .disc.black {
+      background: var(--black);
+    }
+
+    .disc.white {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .cell.last-move .disc {
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.25), 0 5px 12px rgba(0, 0, 0, 0.28), 0 0 0 5px rgba(217, 164, 65, 0.95), 0 0 24px rgba(217, 164, 65, 0.8);
+      animation: last-move-pop 520ms ease-out;
+    }
+
+    .cell.flipped .disc {
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.25), 0 5px 12px rgba(0, 0, 0, 0.28), 0 0 0 4px rgba(47, 95, 159, 0.9), 0 0 20px rgba(47, 95, 159, 0.75);
+      animation: flipped-pop 520ms ease-out;
+    }
+
+    @keyframes disc-pop {
+      from {
+        opacity: 0.35;
+        transform: scale(0.72);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes last-move-pop {
+      0% {
+        transform: scale(0.72);
+      }
+
+      55% {
+        transform: scale(1.12);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes flipped-pop {
+      0% {
+        transform: scale(0.86);
+      }
+
+      45% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .side {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section {
+      display: grid;
+      gap: 10px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .result {
+      width: min(100%, 720px);
+      min-height: 36px;
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .score {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .score strong {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .history {
+      min-height: 130px;
+      display: grid;
+      align-content: start;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .history-result {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .view,
+      .shell {
+        padding: 14px;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        order: -1;
+      }
+
+      .page-head,
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="hubView" class="view">
+    <section class="hub">
+      <div class="page-head">
+        <div>
+          <h1>小游戏合集</h1>
+          <div class="subtitle">选择一个游戏开始</div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <button class="game-card" id="openOthello" type="button">
+          <span class="game-mark" aria-hidden="true"></span>
+          <span>
+            <strong>黑白棋</strong>
+            <span>策略棋类</span>
+          </span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <main id="difficultyView" class="view" hidden>
+    <section class="difficulty">
+      <div class="page-head">
+        <div>
+          <h1>黑白棋</h1>
+          <div class="subtitle">选择电脑难度</div>
+        </div>
+        <button class="ghost" id="backHome" type="button">返回合集</button>
+      </div>
+
+      <div class="difficulty-grid">
+        <button class="difficulty-card" data-difficulty="easy" type="button">
+          <strong>简单电脑</strong>
+          <span>100 次搜索</span>
+        </button>
+        <button class="difficulty-card" data-difficulty="hard" type="button">
+          <strong>困难电脑</strong>
+          <span>200 次搜索</span>
+        </button>
+        <button class="difficulty-card" data-difficulty="unbeatable" type="button">
+          <strong>无敌电脑</strong>
+          <span>400 次搜索</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <main id="gameView" class="shell" hidden>
+    <section class="board-wrap">
+      <div class="topbar">
+        <h1 id="gameTitle">黑白棋（困难电脑）</h1>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="board" id="board" aria-label="黑白棋棋盘"></div>
+      <div class="result" id="result"></div>
+    </section>
+
+    <aside class="side">
+      <section class="section">
+        <div class="label">模式</div>
+        <select id="mode">
+          <option value="human_black">人类执黑</option>
+          <option value="human_white">人类执白</option>
+          <option value="ai_vs_ai">电脑互弈</option>
+        </select>
+        <button class="primary" id="newGame">新开一局</button>
+        <button id="step">电脑走一步</button>
+        <button class="ghost" id="backDifficulty" type="button">重新选难度</button>
+      </section>
+
+      <section class="section">
+        <div class="label">比分</div>
+        <div class="scores">
+          <div class="score"><span>黑棋</span><strong id="blackScore">2</strong></div>
+          <div class="score"><span>白棋</span><strong id="whiteScore">2</strong></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="label">对局记录</div>
+        <div class="history" id="history"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    const hubView = document.getElementById("hubView");
+    const difficultyView = document.getElementById("difficultyView");
+    const gameView = document.getElementById("gameView");
+    const openOthelloEl = document.getElementById("openOthello");
+    const backHomeEl = document.getElementById("backHome");
+    const backDifficultyEl = document.getElementById("backDifficulty");
+    const difficultyButtons = document.querySelectorAll("[data-difficulty]");
+    const gameTitleEl = document.getElementById("gameTitle");
+    const boardEl = document.getElementById("board");
+    const resultEl = document.getElementById("result");
+    const statusEl = document.getElementById("status");
+    const blackScoreEl = document.getElementById("blackScore");
+    const whiteScoreEl = document.getElementById("whiteScore");
+    const historyEl = document.getElementById("history");
+    const modeEl = document.getElementById("mode");
+    const newGameEl = document.getElementById("newGame");
+    const stepEl = document.getElementById("step");
+
+    let game = null;
+    let busy = false;
+    let gameToken = 0;
+    let turnController = null;
+    let selectedDifficulty = "hard";
+
+    const PASS_ACTION = 64;
+    const DIFFICULTIES = {
+      easy: {label: "简单电脑", sims: 100},
+      hard: {label: "困难电脑", sims: 200},
+      unbeatable: {label: "无敌电脑", sims: 400},
+    };
+    const PLAYER_LABELS = {
+      black: "黑棋",
+      white: "白棋",
+      draw: "和棋",
+    };
+    const ACTOR_LABELS = {
+      human: "人类",
+      ai: "AI",
+      auto: "自动",
+    };
+
+    function showView(name) {
+      hubView.hidden = name !== "hub";
+      difficultyView.hidden = name !== "difficulty";
+      gameView.hidden = name !== "game";
+    }
+
+    function cellAction(row, col) {
+      return row * 8 + col;
+    }
+
+    function pointAction(point) {
+      return cellAction(point.row, point.col);
+    }
+
+    function delay(ms) {
+      return new Promise((resolve) => window.setTimeout(resolve, ms));
+    }
+
+    function playerLabel(player) {
+      return PLAYER_LABELS[player] || player || "";
+    }
+
+    function actorLabel(actor) {
+      return ACTOR_LABELS[actor] || actor || "";
+    }
+
+    function difficultyLabel(difficulty) {
+      const config = DIFFICULTIES[difficulty] || DIFFICULTIES.hard;
+      return config.label;
+    }
+
+    function updateGameTitle(difficulty = selectedDifficulty) {
+      gameTitleEl.textContent = `黑白棋（${difficultyLabel(difficulty)}）`;
+    }
+
+    function humanPlayerForMode(mode) {
+      if (mode === "human_black") return "black";
+      if (mode === "human_white") return "white";
+      return null;
+    }
+
+    function isHumanTurn(data) {
+      const human = humanPlayerForMode(data.mode);
+      return human !== null && data.player === human && !data.terminal;
+    }
+
+    function actorForPlayer(data, player) {
+      const human = humanPlayerForMode(data.mode);
+      if (human === null) return "AI";
+      return player === human ? "人类" : "AI";
+    }
+
+    function playerWithActor(data, player) {
+      return `${playerLabel(player)}（${actorForPlayer(data, player)}）`;
+    }
+
+    function shouldAutoStep(data) {
+      if (!data || data.terminal) return false;
+      if (data.legal.length === 1 && data.legal[0] === PASS_ACTION) return true;
+      const human = humanPlayerForMode(data.mode);
+      return human !== null && data.player !== human;
+    }
+
+    function statusText(data) {
+      if (!data) return "";
+      if (data.terminal) {
+        return "对局结束";
+      }
+      return `轮到${playerLabel(data.player)}`;
+    }
+
+    function resultText(data) {
+      if (!data || !data.terminal) return "";
+      if (data.winner === "draw") return "平局！";
+      const loser = data.winner === "black" ? "white" : "black";
+      return `${playerWithActor(data, data.winner)}胜，${playerWithActor(data, loser)}负！`;
+    }
+
+    function resultHistoryLines(data) {
+      if (!data || !data.terminal) return [];
+      if (data.winner === "draw") {
+        return [
+          `${playerWithActor(data, "black")}平`,
+          `${playerWithActor(data, "white")}平`,
+        ];
+      }
+      const loser = data.winner === "black" ? "white" : "black";
+      return [
+        `${playerWithActor(data, data.winner)}胜`,
+        `${playerWithActor(data, loser)}负`,
+      ];
+    }
+
+    function abortThinking() {
+      if (turnController) {
+        turnController.abort();
+        turnController = null;
+      }
+    }
+
+    function render(data) {
+      game = data;
+      sessionStorage.setItem("othello_session", data.session_id);
+      if (data.difficulty) {
+        selectedDifficulty = data.difficulty;
+      }
+      updateGameTitle(data.difficulty);
+      statusEl.textContent = statusText(data);
+      resultEl.textContent = resultText(data);
+      blackScoreEl.textContent = data.black;
+      whiteScoreEl.textContent = data.white;
+      stepEl.disabled = busy || data.mode !== "ai_vs_ai" || data.terminal;
+
+      boardEl.innerHTML = "";
+      const legal = new Set(data.legal);
+      const lastMove = data.last_move && !data.last_move.pass ? data.last_move : null;
+      const lastMoveAction = lastMove ? pointAction(lastMove) : null;
+      const flippedActions = new Set((lastMove?.flips || []).map(pointAction));
+      const canHumanMove = isHumanTurn(data) && !busy;
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const action = cellAction(row, col);
+          const cell = document.createElement("button");
+          cell.className = "cell";
+          cell.type = "button";
+          cell.disabled = true;
+          if (legal.has(action) && canHumanMove) {
+            cell.classList.add("legal");
+            cell.disabled = false;
+            cell.addEventListener("click", () => playMove(row, col));
+          }
+          if (flippedActions.has(action)) {
+            cell.classList.add("flipped");
+          }
+          if (action === lastMoveAction) {
+            cell.classList.add("last-move");
+          }
+          const value = data.board[row][col];
+          if (value !== 0) {
+            const disc = document.createElement("div");
+            disc.className = `disc ${value === 1 ? "black" : "white"}`;
+            cell.appendChild(disc);
+          }
+          boardEl.appendChild(cell);
+        }
+      }
+
+      historyEl.innerHTML = "";
+      for (const move of data.history || []) {
+        const item = document.createElement("div");
+        const player = playerLabel(move.player);
+        const actor = actorLabel(move.actor);
+        const prefix = player ? `${player}（${actor}）` : actor;
+        item.textContent = move.pass
+          ? `${prefix}：跳过（无有效落子位置）`
+          : `${prefix}：（${move.row + 1}，${move.col + 1}）`;
+        historyEl.appendChild(item);
+      }
+      for (const line of resultHistoryLines(data)) {
+        const item = document.createElement("div");
+        item.className = "history-result";
+        item.textContent = line;
+        historyEl.appendChild(item);
+      }
+    }
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        headers: {"Content-Type": "application/json"},
+        ...options,
+      });
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text);
+      }
+      return response.json();
+    }
+
+    async function requestAiStep(token) {
+      const controller = new AbortController();
+      turnController = controller;
+      try {
+        const data = await api(`/api/games/${game.session_id}/step`, {
+          method: "POST",
+          signal: controller.signal,
+        });
+        return token === gameToken ? data : null;
+      } catch (error) {
+        if (error.name === "AbortError") return null;
+        throw error;
+      } finally {
+        if (turnController === controller) {
+          turnController = null;
+        }
+      }
+    }
+
+    async function continueAutoPlay(token = gameToken) {
+      while (token === gameToken && shouldAutoStep(game)) {
+        busy = true;
+        render(game);
+        statusEl.textContent = game.legal.length === 1 && game.legal[0] === PASS_ACTION
+          ? "无棋可下，自动跳过..."
+          : "电脑思考中...";
+        const data = await requestAiStep(token);
+        if (!data || token !== gameToken) return;
+        render(data);
+        await delay(220);
+      }
+      if (token === gameToken) {
+        busy = false;
+        render(game);
+      }
+    }
+
+    async function newGame() {
+      const token = ++gameToken;
+      abortThinking();
+      busy = true;
+      showView("game");
+      updateGameTitle();
+      resultEl.textContent = "";
+      statusEl.textContent = "正在开局...";
+      try {
+        const data = await api("/api/games", {
+          method: "POST",
+          body: JSON.stringify({mode: modeEl.value, difficulty: selectedDifficulty}),
+        });
+        if (token !== gameToken) return;
+        busy = false;
+        render(data);
+        await continueAutoPlay(token);
+      } catch (error) {
+        if (token !== gameToken || error.name === "AbortError") return;
+        busy = false;
+        statusEl.textContent = error.message;
+      }
+    }
+
+    async function playMove(row, col) {
+      if (!game || busy || !isHumanTurn(game)) return;
+      const token = gameToken;
+      busy = true;
+      render(game);
+      try {
+        statusEl.textContent = "正在落子...";
+        const data = await api(`/api/games/${game.session_id}/move`, {
+          method: "POST",
+          body: JSON.stringify({row, col}),
+        });
+        if (token !== gameToken) return;
+        render(data);
+        await delay(220);
+        await continueAutoPlay(token);
+      } catch (error) {
+        if (token !== gameToken) return;
+        busy = false;
+        render(game);
+        statusEl.textContent = error.message;
+      }
+    }
+
+    async function stepAI() {
+      if (!game || busy) return;
+      const token = gameToken;
+      busy = true;
+      render(game);
+      statusEl.textContent = "电脑思考中...";
+      try {
+        const data = await requestAiStep(token);
+        if (!data || token !== gameToken) return;
+        busy = false;
+        render(data);
+      } catch (error) {
+        if (token !== gameToken) return;
+        busy = false;
+        statusEl.textContent = error.message;
+      }
+    }
+
+    function leaveGame(nextView) {
+      ++gameToken;
+      abortThinking();
+      busy = false;
+      showView(nextView);
+    }
+
+    openOthelloEl.addEventListener("click", () => showView("difficulty"));
+    backHomeEl.addEventListener("click", () => leaveGame("hub"));
+    backDifficultyEl.addEventListener("click", () => leaveGame("difficulty"));
+    for (const button of difficultyButtons) {
+      button.addEventListener("click", () => {
+        selectedDifficulty = button.dataset.difficulty || "hard";
+        updateGameTitle();
+        newGame().catch((error) => {
+          statusEl.textContent = error.message;
+        });
+      });
+    }
+    newGameEl.addEventListener("click", () => {
+      newGame().catch((error) => {
+        statusEl.textContent = error.message;
+      });
+    });
+    stepEl.addEventListener("click", stepAI);
+    updateGameTitle();
+    showView("hub");
+  </script>
+</body>
+</html>
