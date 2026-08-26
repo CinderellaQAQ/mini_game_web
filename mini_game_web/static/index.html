@@ -420,7 +420,7 @@
       <div class="page-head">
         <div>
           <h1>黑白棋</h1>
-          <div class="subtitle">选择电脑难度</div>
+          <div class="subtitle" id="difficultySubtitle">选择电脑难度</div>
         </div>
         <button class="ghost" id="backHome" type="button">返回合集</button>
       </div>
@@ -488,6 +488,7 @@
     const backHomeEl = document.getElementById("backHome");
     const backDifficultyEl = document.getElementById("backDifficulty");
     const difficultyButtons = document.querySelectorAll("[data-difficulty]");
+    const difficultySubtitleEl = document.getElementById("difficultySubtitle");
     const gameTitleEl = document.getElementById("gameTitle");
     const boardEl = document.getElementById("board");
     const resultEl = document.getElementById("result");
@@ -555,6 +556,18 @@
 
     function updateGameTitle(difficulty = selectedDifficulty) {
       gameTitleEl.textContent = `黑白棋（${difficultyLabel(difficulty)}）`;
+    }
+
+    async function loadModelInfo() {
+      try {
+        const info = await api("/api/info");
+        if (Number.isInteger(info.model_iteration)) {
+          const modelNumber = String(info.model_iteration).padStart(3, "0");
+          difficultySubtitleEl.textContent = `选择电脑难度（iter_${modelNumber}）`;
+        }
+      } catch (error) {
+        console.warn("无法读取模型信息", error);
+      }
     }
 
     function humanPlayerForMode(mode) {
@@ -828,6 +841,7 @@
     });
     stepEl.addEventListener("click", stepAI);
     updateGameTitle();
+    loadModelInfo();
     showView("hub");
   </script>
 </body>
