@@ -152,6 +152,81 @@
       box-shadow: 0 8px 20px rgba(24, 36, 45, 0.14);
     }
 
+    .davinci-mark {
+      position: relative;
+      display: block;
+      width: 58px;
+      height: 54px;
+    }
+
+    .davinci-mark::before,
+    .davinci-mark::after {
+      content: "7";
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 50px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(24, 36, 45, 0.16);
+    }
+
+    .davinci-mark::before {
+      left: 0;
+      background: var(--black);
+      color: #fff;
+      transform: rotate(-7deg);
+    }
+
+    .davinci-mark::after {
+      right: 0;
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      transform: rotate(7deg);
+    }
+
+    .tetris-mark {
+      width: 58px;
+      height: 54px;
+      display: grid;
+      grid-template-columns: repeat(3, 17px);
+      grid-template-rows: repeat(3, 17px);
+      place-content: center;
+      filter: drop-shadow(0 7px 8px rgba(24, 36, 45, 0.18));
+    }
+
+    .tetris-mark i {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 2px;
+      background: #8e5bd9;
+    }
+
+    .tetris-mark i:nth-child(1) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .tetris-mark i:nth-child(2) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .tetris-mark i:nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .tetris-mark i:nth-child(4) {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
     .shell {
       min-height: 100vh;
       display: grid;
@@ -364,13 +439,835 @@
       font-weight: 800;
     }
 
+    .davinci-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      padding: 24px;
+      align-items: start;
+      background: #eee9df;
+    }
+
+    .davinci-table {
+      min-width: 0;
+      border: 1px solid #c9c0b1;
+      border-radius: 14px;
+      background: #f9f6ef;
+      box-shadow: 0 18px 48px rgba(49, 42, 31, 0.14);
+      overflow: hidden;
+    }
+
+    .davinci-topbar {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid #ded7ca;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .davinci-topbar h1 {
+      font-size: 27px;
+    }
+
+    .code-zone {
+      padding: 20px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .code-zone.opponent {
+      background: #e9e3d8;
+      border-bottom: 1px solid #d5ccbd;
+    }
+
+    .code-zone.self {
+      border-top: 1px solid #ded7ca;
+    }
+
+    .zone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #605b52;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .code-hand,
+    .code-hand-with-gaps {
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 5px 3px 9px;
+    }
+
+    .code-hand-with-gaps {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      padding: 5px 3px 9px;
+    }
+
+    .hand-sequence {
+      min-width: 0;
+      min-height: 132px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      gap: 5px;
+      overflow-x: auto;
+    }
+
+    .code-hand-with-gaps.has-pending .hand-sequence {
+      padding-right: 86px;
+      padding-left: 86px;
+    }
+
+    .pending-slot {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      right: 3px;
+      padding-left: 13px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, rgba(249, 246, 239, 0), #f9f6ef 18%);
+    }
+
+    .code-card {
+      position: relative;
+      flex: 0 0 65px;
+      width: 65px;
+      height: 98px;
+      border: 2px solid transparent;
+      border-radius: 7px;
+      padding: 8px 6px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      justify-items: center;
+      box-shadow: 0 7px 16px rgba(28, 27, 25, 0.2);
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    button.code-card {
+      min-height: 98px;
+      cursor: default;
+    }
+
+    .code-card.black {
+      background: #1b1b1b;
+      color: #fff;
+    }
+
+    .code-card.white {
+      background: #fffefa;
+      color: #1d1d1d;
+      border-color: #cbc5ba;
+    }
+
+    .code-card.guessable {
+      cursor: pointer;
+    }
+
+    .code-card.guessable:hover,
+    .code-card.guessable:focus-visible {
+      transform: translateY(-7px);
+      box-shadow: 0 11px 22px rgba(28, 27, 25, 0.25);
+      outline: none;
+    }
+
+    .code-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.3), 0 10px 24px rgba(28, 27, 25, 0.22);
+      transform: translateY(-13px);
+    }
+
+    .code-card.revealed::after {
+      content: "已公开";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #b64336;
+      color: #fff;
+      padding: 2px 6px;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .card-new {
+      justify-self: start;
+      min-height: 14px;
+      color: #df3d32;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .card-value {
+      font-size: 31px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card-meta {
+      font-size: 9px;
+      opacity: 0.62;
+    }
+
+    .gap-button {
+      flex: 0 0 30px;
+      width: 30px;
+      min-height: 46px;
+      padding: 0;
+      border: 1px dashed #a48f65;
+      border-radius: 999px;
+      background: #fff8e8;
+      color: #7a5b20;
+      font-size: 20px;
+      box-shadow: none;
+    }
+
+    .davinci-center {
+      height: 280px;
+      min-height: 280px;
+      max-height: 280px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 190px;
+      align-items: stretch;
+      gap: 22px;
+      background: radial-gradient(circle at center, #fff 0, #f5f0e7 72%);
+      overflow: hidden;
+    }
+
+    .davinci-message {
+      grid-column: 2;
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    .davinci-prompt {
+      width: 100%;
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+    }
+
+    .davinci-prompt strong {
+      font-size: 20px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .davinci-prompt span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    .pool-overview {
+      grid-column: 3;
+      border-left: 1px solid #d9cfbf;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pool-column {
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      gap: 7px;
+    }
+
+    .pool-column > strong {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .pool-card {
+      width: 43px;
+      height: 64px;
+      border-radius: 5px;
+      box-shadow: 0 6px 13px rgba(28, 27, 25, 0.2);
+    }
+
+    .pool-card.black {
+      background: #1b1b1b;
+      border: 1px solid #080808;
+    }
+
+    .pool-card.white {
+      background: #fffefa;
+      border: 1px solid #bcb5a9;
+    }
+
+    .pool-draw {
+      min-height: 40px;
+      width: 100%;
+    }
+
+    .pool-draw button {
+      width: 100%;
+      min-height: 36px;
+      padding: 0 6px;
+      font-size: 12px;
+    }
+
+    .davinci-actions,
+    .guess-values {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .draw-black {
+      background: #1d1d1d;
+      border-color: #1d1d1d;
+      color: #fff;
+    }
+
+    .guess-value {
+      width: 44px;
+      padding: 0;
+      font-weight: 900;
+    }
+
+    .guess-value.dash {
+      color: #9b6128;
+    }
+
+    .davinci-result {
+      min-height: 28px;
+      color: #9b3429;
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-chip strong {
+      color: var(--ink);
+      font-size: 19px;
+    }
+
+    .engine-note {
+      border-left: 3px solid var(--gold);
+      background: #fff8e9;
+      padding: 10px 11px;
+      color: #6f5930;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .davinci-history {
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .davinci-side-view {
+      min-width: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .davinci-rules-view {
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      padding-right: 4px;
+      align-content: start;
+      scrollbar-gutter: stable;
+    }
+
+    .rules-toolbar {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rules-toolbar h2 {
+      margin-top: 3px;
+      font-size: 22px;
+    }
+
+    .rules-toolbar button {
+      flex: 0 0 auto;
+    }
+
+    .rule-section {
+      display: grid;
+      gap: 6px;
+    }
+
+    .rule-section h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .rule-section p,
+    .rule-section li {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .rule-section ol,
+    .rule-section ul {
+      margin: 0;
+      padding-left: 19px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .tetris-shell {
+      min-height: 100vh;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 292px;
+      gap: 20px;
+      align-items: start;
+      background:
+        radial-gradient(circle at 46% 7%, rgba(63, 111, 167, 0.2), transparent 30%),
+        #111720;
+      color: #eef4fb;
+    }
+
+    .tetris-stage {
+      min-width: 0;
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    .tetris-topbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tetris-topbar h1 {
+      font-size: 27px;
+    }
+
+    .tetris-round-status {
+      color: #9fb0c5;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .tetris-arena {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) 164px minmax(220px, 1fr);
+      align-items: start;
+      justify-items: center;
+      gap: 18px;
+    }
+
+    .tetris-lane {
+      min-width: 0;
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+    }
+
+    .tetris-lane-head {
+      width: min(100%, 320px);
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .tetris-lane-head strong {
+      font-size: 18px;
+    }
+
+    .tetris-lane-head span {
+      color: #91a3b9;
+      font-size: 12px;
+    }
+
+    .tetris-board {
+      width: min(100%, 320px);
+      aspect-ratio: 1 / 2;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      grid-template-rows: repeat(20, minmax(0, 1fr));
+      border: 2px solid #49617a;
+      border-top-color: #7892ad;
+      border-radius: 5px;
+      background: #070b10;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 0 26px rgba(30, 62, 91, 0.22);
+      cursor: crosshair;
+    }
+
+    .tetris-cell {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid rgba(88, 112, 136, 0.1);
+      background: rgba(21, 31, 42, 0.55);
+    }
+
+    .tetris-cell.filled,
+    .tetris-mini-cell.filled {
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.26), inset -2px -2px 0 rgba(0, 0, 0, 0.24);
+    }
+
+    .tetris-cell.piece-i,
+    .tetris-mini-cell.piece-i { background: #27c8dc; }
+    .tetris-cell.piece-j,
+    .tetris-mini-cell.piece-j { background: #396bd8; }
+    .tetris-cell.piece-l,
+    .tetris-mini-cell.piece-l { background: #f39a34; }
+    .tetris-cell.piece-o,
+    .tetris-mini-cell.piece-o { background: #e8cf36; }
+    .tetris-cell.piece-s,
+    .tetris-mini-cell.piece-s { background: #55b95b; }
+    .tetris-cell.piece-t,
+    .tetris-mini-cell.piece-t { background: #a35dd3; }
+    .tetris-cell.piece-z,
+    .tetris-mini-cell.piece-z { background: #dc5153; }
+
+    .tetris-cell.ghost-piece {
+      opacity: 0.3;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      animation: tetris-ghost-pulse 1.25s ease-in-out infinite alternate;
+    }
+
+    .tetris-cell.active-piece {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.32), inset -2px -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(255, 255, 255, 0.2);
+      animation: tetris-fall-step var(--tetris-fall-duration, 150ms) ease-out;
+    }
+
+    .tetris-cell.settled-piece {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transform: none;
+      animation: none;
+      box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.32), inset -2px -2px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    @keyframes tetris-ghost-pulse {
+      to { opacity: 0.2; }
+    }
+
+    @keyframes tetris-fall-step {
+      from { transform: translateY(-75%); }
+      to { transform: translateY(0); }
+    }
+
+    .tetris-stats {
+      width: min(100%, 320px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .tetris-stat {
+      min-width: 0;
+      border: 1px solid #2c3b4d;
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: grid;
+      gap: 2px;
+      background: #18212c;
+      color: #91a3b9;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .tetris-stat strong {
+      overflow: hidden;
+      color: #f5f8fc;
+      font-size: 16px;
+      text-overflow: ellipsis;
+    }
+
+    .tetris-center-panel {
+      width: 100%;
+      min-height: 430px;
+      margin-top: 31px;
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 15px;
+      color: #9fb0c5;
+      text-align: center;
+    }
+
+    .tetris-versus {
+      color: #f2c14e;
+      font-size: 29px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+    }
+
+    .tetris-next-box {
+      width: 128px;
+      padding: 11px;
+      border: 1px solid #32465c;
+      border-radius: 8px;
+      display: grid;
+      justify-items: center;
+      gap: 7px;
+      background: #18212c;
+    }
+
+    .tetris-dual-preview {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tetris-next-box > span,
+    .tetris-sequence-label {
+      color: #8296ad;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .tetris-preview {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      grid-template-columns: repeat(4, 18px);
+      grid-template-rows: repeat(4, 18px);
+    }
+
+    .tetris-mini-cell {
+      width: 18px;
+      height: 18px;
+    }
+
+    .tetris-current-name {
+      color: #eef4fb;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .tetris-sequence {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .tetris-sequence-row {
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+    }
+
+    .tetris-piece-token {
+      min-width: 25px;
+      border-radius: 4px;
+      padding: 4px 5px;
+      background: #253345;
+      color: #dce7f3;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .tetris-round-message {
+      min-height: 52px;
+      color: #b7c5d5;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .tetris-controls {
+      width: min(100%, 320px);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .tetris-controls button {
+      min-width: 0;
+      min-height: 42px;
+      border-color: #3c5168;
+      background: #202c39;
+      color: #eef4fb;
+      padding: 0 5px;
+      font-size: 13px;
+    }
+
+    .tetris-controls button.tetris-drop {
+      border-color: #d9a441;
+      background: #d9a441;
+      color: #1b2028;
+    }
+
+    .tetris-key-hint {
+      color: #71859c;
+      font-size: 10px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .tetris-side {
+      min-width: 0;
+      border: 1px solid #2d3d50;
+      border-radius: 8px;
+      padding: 17px;
+      display: grid;
+      gap: 18px;
+      background: #18212c;
+      color: #e8eef6;
+    }
+
+    .tetris-side .label {
+      color: #8195ac;
+    }
+
+    .tetris-side button {
+      border-color: #3d5065;
+      background: #202c39;
+      color: #eef4fb;
+    }
+
+    .tetris-side button.primary {
+      border-color: #d9a441;
+      background: #d9a441;
+      color: #1b2028;
+    }
+
+    .tetris-engine-note {
+      border-left: 3px solid #d9a441;
+      padding: 10px 11px;
+      background: #202c39;
+      color: #b8c7d7;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .tetris-help {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      color: #9fb0c5;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .tetris-score-guide {
+      display: grid;
+      gap: 8px;
+    }
+
+    .tetris-score-card {
+      padding: 9px 10px;
+      border: 1px solid #304257;
+      border-radius: 5px;
+      display: grid;
+      gap: 3px;
+      background: #202c39;
+    }
+
+    .tetris-score-card strong {
+      color: #e6edf5;
+      font-size: 12px;
+    }
+
+    .tetris-score-card span {
+      color: #a8b8c9;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .tetris-score-notes {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      color: #9fb0c5;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .tetris-score-notes strong {
+      color: #dbe5ef;
+    }
+
+    .tetris-result {
+      min-height: 26px;
+      color: #f2c14e;
+      font-size: 19px;
+      font-weight: 900;
+      text-align: center;
+    }
+
     @media (max-width: 860px) {
       .view,
-      .shell {
+      .shell,
+      .davinci-shell {
         padding: 14px;
       }
 
-      .shell {
+      .shell,
+      .davinci-shell {
         grid-template-columns: 1fr;
       }
 
@@ -389,6 +1286,136 @@
 
       .status {
         text-align: left;
+      }
+
+      .davinci-topbar {
+        align-items: flex-start;
+      }
+
+      .code-zone,
+      .davinci-center,
+      .davinci-topbar {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .code-card {
+        flex-basis: 57px;
+        width: 57px;
+        height: 88px;
+      }
+
+      .code-hand-with-gaps.has-pending .hand-sequence {
+        padding-right: 76px;
+        padding-left: 76px;
+      }
+
+      .davinci-center {
+        height: 300px;
+        min-height: 300px;
+        max-height: 300px;
+        grid-template-columns: 138px minmax(0, 1fr) 138px;
+        gap: 12px;
+      }
+
+      .pool-overview {
+        padding-left: 12px;
+        gap: 7px;
+      }
+
+      .pool-card {
+        width: 36px;
+        height: 54px;
+      }
+
+      .tetris-shell {
+        padding: 14px;
+        grid-template-columns: 1fr;
+      }
+
+      .tetris-side {
+        width: min(100%, 720px);
+        margin: 0 auto;
+      }
+
+      .tetris-arena {
+        grid-template-columns: minmax(170px, 1fr) 105px minmax(170px, 1fr);
+        gap: 10px;
+      }
+
+      .tetris-center-panel {
+        margin-top: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tetris-topbar {
+        align-items: flex-start;
+      }
+
+      .tetris-round-status {
+        max-width: 135px;
+      }
+
+      .tetris-arena {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+
+      .tetris-center-panel {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-height: 0;
+        margin: 0;
+        grid-template-columns: auto auto 1fr;
+        justify-items: center;
+        align-items: center;
+      }
+
+      .tetris-lane {
+        grid-row: 2;
+      }
+
+      .tetris-next-box {
+        width: 92px;
+        padding: 7px;
+      }
+
+      .tetris-dual-preview {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tetris-preview {
+        transform: scale(0.76);
+        margin: -9px;
+      }
+
+      .tetris-sequence-row {
+        display: none;
+      }
+
+      .tetris-round-message {
+        min-height: 0;
+      }
+
+      .tetris-lane-head strong {
+        font-size: 15px;
+      }
+
+      .tetris-lane-head span {
+        display: none;
+      }
+
+      .tetris-board {
+        padding: 2px;
+      }
+
+      .tetris-controls {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .tetris-key-hint {
+        display: none;
       }
     }
   </style>
@@ -409,6 +1436,22 @@
           <span>
             <strong>黑白棋</strong>
             <span>策略棋类</span>
+          </span>
+        </button>
+
+        <button class="game-card" id="openDavinci" type="button">
+          <span class="davinci-mark" aria-hidden="true"></span>
+          <span>
+            <strong>达芬奇密码</strong>
+            <span>隐藏信息推理桌游</span>
+          </span>
+        </button>
+
+        <button class="game-card" id="openTetris" type="button">
+          <span class="tetris-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>
+            <strong>俄罗斯方块</strong>
+            <span>人与玩家 AI 双盘竞技</span>
           </span>
         </button>
       </div>
@@ -437,6 +1480,60 @@
         <button class="difficulty-card" data-difficulty="unbeatable" type="button">
           <strong>无敌电脑</strong>
           <span>400 次搜索</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <main id="davinciDifficultyView" class="view" hidden>
+    <section class="difficulty">
+      <div class="page-head">
+        <div>
+          <h1>达芬奇密码</h1>
+          <div class="subtitle">选择电脑难度</div>
+        </div>
+        <button class="ghost" id="backHomeFromDavinci" type="button">返回合集</button>
+      </div>
+
+      <div class="difficulty-grid">
+        <button class="difficulty-card" data-davinci-difficulty="easy" type="button">
+          <strong>简单电脑</strong>
+          <span>适合熟悉规则与操作</span>
+        </button>
+        <button class="difficulty-card" data-davinci-difficulty="hard" type="button">
+          <strong>困难电脑</strong>
+          <span>使用公开信息进行约束推理</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <main id="tetrisDifficultyView" class="view" hidden>
+    <section class="difficulty">
+      <div class="page-head">
+        <div>
+          <h1>俄罗斯方块竞技</h1>
+          <div class="subtitle">选择发牌难度；你和玩家 AI 各自独立生成方块序列</div>
+        </div>
+        <button class="ghost" id="backHomeFromTetris" type="button">返回合集</button>
+      </div>
+
+      <div class="difficulty-grid">
+        <button class="difficulty-card" data-tetris-difficulty="bag" type="button">
+          <strong>标准 7-bag 发牌</strong>
+          <span data-tetris-description="bag">每袋七种方块各出现一次，最接近现代标准规则</span>
+        </button>
+        <button class="difficulty-card" data-tetris-difficulty="random" type="button">
+          <strong>纯随机发牌</strong>
+          <span data-tetris-description="random">七种方块独立随机，可能连续出现相同方块</span>
+        </button>
+        <button class="difficulty-card" data-tetris-difficulty="dealer_ai_bag" type="button">
+          <strong>AI发牌（7-bag规则）</strong>
+          <span data-tetris-description="dealer_ai_bag">模型待接入，当前使用独立标准 7-bag</span>
+        </button>
+        <button class="difficulty-card" data-tetris-difficulty="dealer_ai_unrestricted" type="button">
+          <strong>最别扭AI发牌（无限制）</strong>
+          <span data-tetris-description="dealer_ai_unrestricted">模型待接入，当前使用独立纯随机发牌</span>
         </button>
       </div>
     </section>
@@ -480,369 +1577,284 @@
     </aside>
   </main>
 
-  <script>
-    const hubView = document.getElementById("hubView");
-    const difficultyView = document.getElementById("difficultyView");
-    const gameView = document.getElementById("gameView");
-    const openOthelloEl = document.getElementById("openOthello");
-    const backHomeEl = document.getElementById("backHome");
-    const backDifficultyEl = document.getElementById("backDifficulty");
-    const difficultyButtons = document.querySelectorAll("[data-difficulty]");
-    const difficultySubtitleEl = document.getElementById("difficultySubtitle");
-    const gameTitleEl = document.getElementById("gameTitle");
-    const boardEl = document.getElementById("board");
-    const resultEl = document.getElementById("result");
-    const statusEl = document.getElementById("status");
-    const blackScoreEl = document.getElementById("blackScore");
-    const whiteScoreEl = document.getElementById("whiteScore");
-    const historyEl = document.getElementById("history");
-    const modeEl = document.getElementById("mode");
-    const newGameEl = document.getElementById("newGame");
-    const stepEl = document.getElementById("step");
+  <main id="davinciGameView" class="davinci-shell" hidden>
+    <section class="davinci-table">
+      <header class="davinci-topbar">
+        <div>
+          <h1 id="davinciTitle">达芬奇密码（困难电脑）</h1>
+          <div class="subtitle" id="davinciTurnInfo">准备对局</div>
+        </div>
+      </header>
 
-    let game = null;
-    let busy = false;
-    let gameToken = 0;
-    let turnController = null;
-    let selectedDifficulty = "hard";
+      <section class="code-zone opponent">
+        <div class="zone-head">
+          <span>电脑的牌（从左到右牌面数字依次增大）</span>
+          <span id="davinciOpponentCount">还有 0 张暗牌</span>
+        </div>
+        <div class="code-hand" id="davinciOpponentHand" aria-label="电脑的牌列"></div>
+      </section>
 
-    const PASS_ACTION = 64;
-    const DIFFICULTIES = {
-      easy: {label: "简单电脑", sims: 100},
-      hard: {label: "困难电脑", sims: 200},
-      unbeatable: {label: "无敌电脑", sims: 400},
-    };
-    const PLAYER_LABELS = {
-      black: "黑棋",
-      white: "白棋",
-      draw: "和棋",
-    };
-    const ACTOR_LABELS = {
-      human: "人类",
-      ai: "AI",
-      auto: "自动",
-    };
+      <section class="davinci-center" id="davinciCenter">
+        <div class="davinci-message">
+          <div class="davinci-prompt">
+            <strong id="davinciPrompt">正在准备对局...</strong>
+            <span id="davinciPromptHint"></span>
+          </div>
+          <div class="davinci-actions" id="davinciActions"></div>
+          <div class="davinci-result" id="davinciResult"></div>
+        </div>
 
-    function showView(name) {
-      hubView.hidden = name !== "hub";
-      difficultyView.hidden = name !== "difficulty";
-      gameView.hidden = name !== "game";
-    }
+        <aside class="pool-overview" aria-label="剩余牌堆">
+          <div class="pool-column">
+            <div class="pool-card black" aria-hidden="true"></div>
+            <strong><span id="davinciBlackPool">13</span> 张</strong>
+            <div class="pool-draw" id="davinciBlackDraw"></div>
+          </div>
+          <div class="pool-column">
+            <div class="pool-card white" aria-hidden="true"></div>
+            <strong><span id="davinciWhitePool">13</span> 张</strong>
+            <div class="pool-draw" id="davinciWhiteDraw"></div>
+          </div>
+        </aside>
+      </section>
 
-    function cellAction(row, col) {
-      return row * 8 + col;
-    }
+      <section class="code-zone self">
+        <div class="zone-head">
+          <span>我的牌</span>
+          <span id="davinciHumanCount">还有 0 张暗牌</span>
+        </div>
+        <div class="code-hand-with-gaps" id="davinciHumanHand" aria-label="你的牌列"></div>
+      </section>
+    </section>
 
-    function pointAction(point) {
-      return cellAction(point.row, point.col);
-    }
+    <aside class="side" id="davinciSidebar">
+      <div class="davinci-side-view" id="davinciSidebarMain">
+        <section class="section">
+          <button class="primary" id="davinciNewGame" type="button">重新开始</button>
+          <button class="ghost" id="backDavinciDifficulty" type="button">重新选难度</button>
+          <button class="ghost" id="davinciShowRules" type="button">规则查看</button>
+        </section>
 
-    function delay(ms) {
-      return new Promise((resolve) => window.setTimeout(resolve, ms));
-    }
+        <section class="section">
+          <div class="label">对局信息</div>
+          <div class="stat-grid">
+            <div class="stat-chip"><span>回合</span><strong id="davinciTurn">1</strong></div>
+            <div class="stat-chip"><span>本轮猜中</span><strong id="davinciHits">0</strong></div>
+          </div>
+          <div class="engine-note" id="davinciEngine">模型待接入</div>
+        </section>
 
-    function playerLabel(player) {
-      return PLAYER_LABELS[player] || player || "";
-    }
+        <section class="section">
+          <div class="label">公开记录</div>
+          <div class="history davinci-history" id="davinciHistory"></div>
+        </section>
+      </div>
 
-    function actorLabel(actor) {
-      return ACTOR_LABELS[actor] || actor || "";
-    }
+      <div class="davinci-side-view davinci-rules-view" id="davinciSidebarRules" hidden>
+        <div class="rules-toolbar">
+          <div>
+            <div class="label">达芬奇密码</div>
+            <h2>完整规则</h2>
+          </div>
+          <button class="ghost" id="davinciHideRules" type="button">返回</button>
+        </div>
 
-    function difficultyLabel(difficulty) {
-      const config = DIFFICULTIES[difficulty] || DIFFICULTIES.hard;
-      return config.label;
-    }
+        <section class="rule-section">
+          <h3>1. 游戏目标</h3>
+          <p>通过牌的颜色、排列顺序、公开信息和历次猜测，推断并猜出电脑的全部暗牌。率先让对方没有暗牌的一方获胜。</p>
+        </section>
 
-    function updateGameTitle(difficulty = selectedDifficulty) {
-      gameTitleEl.textContent = `黑白棋（${difficultyLabel(difficulty)}）`;
-    }
+        <section class="rule-section">
+          <h3>2. 牌组与排列</h3>
+          <ul>
+            <li>共 26 张牌：黑、白两色各有数字 0–11，以及一张“—”百搭牌。</li>
+            <li>普通数字牌必须从左到右按数字升序排列；数字相同时，黑牌排在白牌前。</li>
+            <li>百搭牌可以插入任意位置，但一旦插入，已经入列的牌不能再移动。</li>
+            <li>你能看见自己的牌面；电脑的暗牌只显示颜色，公开后才显示数字。</li>
+          </ul>
+        </section>
 
-    async function loadModelInfo() {
-      try {
-        const info = await api("/api/info");
-        if (Number.isInteger(info.model_iteration)) {
-          const modelNumber = String(info.model_iteration).padStart(3, "0");
-          difficultySubtitleEl.textContent = `选择电脑难度（iter_${modelNumber}）`;
-        }
-      } catch (error) {
-        console.warn("无法读取模型信息", error);
-      }
-    }
+        <section class="rule-section">
+          <h3>3. 开局</h3>
+          <ol>
+            <li>系统随机决定先手。</li>
+            <li>双方交替选择黑色或白色牌堆摸牌。</li>
+            <li>每次摸牌后按排列规则插入自己的牌列，直到双方各有 4 张起始牌。</li>
+            <li>若新牌只有一个合法位置，系统会自动插入；有多个合法位置时，由玩家点击“+”选择。</li>
+          </ol>
+        </section>
 
-    function humanPlayerForMode(mode) {
-      if (mode === "human_black") return "black";
-      if (mode === "human_white") return "white";
-      return null;
-    }
+        <section class="rule-section">
+          <h3>4. 回合流程</h3>
+          <ol>
+            <li>从仍有牌的黑色或白色牌堆中暗摸一张牌，新牌暂时显示在自己牌列区域最右侧。</li>
+            <li>选择电脑的一张暗牌，并猜测它是 0–11 或“—”百搭牌。界面允许选择全部牌面值，即使公开信息表明某个猜测不可能。</li>
+            <li>猜中时，目标牌立即公开。若电脑已没有暗牌，你立刻获胜；否则可以继续猜牌，或选择停手。</li>
+            <li>停手时，本回合摸到的新牌保持暗置，并按规则插入自己的牌列，随后轮到电脑。</li>
+            <li>猜错时，本回合摸到的新牌必须明置并插入自己的牌列，本回合立即结束。</li>
+          </ol>
+        </section>
 
-    function isHumanTurn(data) {
-      const human = humanPlayerForMode(data.mode);
-      return human !== null && data.player === human && !data.terminal;
-    }
+        <section class="rule-section">
+          <h3>5. 连续猜测与电脑行动</h3>
+          <p>每次猜中后都可以再次猜测任意一张电脑暗牌，也可以停手保存新牌。电脑行动结束后，页面会显示它猜了你的哪张牌、猜测的颜色与数值，以及是否猜中；点击“查看完毕，轮到我”后继续。</p>
+        </section>
 
-    function actorForPlayer(data, player) {
-      const human = humanPlayerForMode(data.mode);
-      if (human === null) return "AI";
-      return player === human ? "人类" : "AI";
-    }
+        <section class="rule-section">
+          <h3>6. 牌堆耗尽</h3>
+          <p>当两色牌堆都没有牌时，回合会跳过摸牌阶段，直接进行猜测。此时猜错只会结束回合，不会公开或插入新牌。</p>
+        </section>
 
-    function playerWithActor(data, player) {
-      return `${playerLabel(player)}（${actorForPlayer(data, player)}）`;
-    }
+        <section class="rule-section">
+          <h3>7. 界面标记</h3>
+          <ul>
+            <li>“New”表示上一轮刚摸到并插入的牌，或本轮尚待插入的新牌。</li>
+            <li>“已公开”表示该牌的牌面已经被对手猜中。</li>
+            <li>“第 N 张牌”始终按当前牌列从左到右计数，猜牌提示中的位置也按此编号。</li>
+            <li>牌列右侧的“还有 N 张暗牌”表示该玩家距离落败还剩多少张未公开牌。</li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </main>
 
-    function shouldAutoStep(data) {
-      if (!data || data.terminal) return false;
-      if (data.legal.length === 1 && data.legal[0] === PASS_ACTION) return true;
-      const human = humanPlayerForMode(data.mode);
-      return human !== null && data.player !== human;
-    }
+  <main id="tetrisGameView" class="tetris-shell" hidden>
+    <section class="tetris-stage">
+      <header class="tetris-topbar">
+        <div>
+          <h1 id="tetrisTitle">俄罗斯方块竞技</h1>
+          <div class="subtitle">相同规则 · 独立发牌 · 独立对局</div>
+        </div>
+        <div class="tetris-round-status" id="tetrisRoundStatus">正在准备对局…</div>
+      </header>
 
-    function statusText(data) {
-      if (!data) return "";
-      if (data.terminal) {
-        return "对局结束";
-      }
-      return `轮到${playerLabel(data.player)}`;
-    }
+      <div class="tetris-arena">
+        <section class="tetris-lane">
+          <div class="tetris-lane-head">
+            <strong>我的棋盘</strong>
+            <span>选择落点后硬降</span>
+          </div>
+          <div class="tetris-board" id="tetrisHumanBoard" aria-label="我的俄罗斯方块棋盘"></div>
+          <div class="tetris-stats">
+            <div class="tetris-stat"><span>得分</span><strong id="tetrisHumanScore">0</strong></div>
+            <div class="tetris-stat"><span>消行</span><strong id="tetrisHumanLines">0</strong></div>
+            <div class="tetris-stat"><span>方块</span><strong id="tetrisHumanPieces">0</strong></div>
+          </div>
+          <div class="tetris-controls" id="tetrisControls">
+            <button data-tetris-control="left" type="button" aria-label="左移">←</button>
+            <button data-tetris-control="rotate_ccw" type="button" aria-label="A：逆时针旋转">A ↶</button>
+            <button data-tetris-control="rotate_cw" type="button" aria-label="D：顺时针旋转">D ↷</button>
+            <button data-tetris-control="right" type="button" aria-label="右移">→</button>
+            <button data-tetris-control="soft_drop" type="button">↓ 一格</button>
+            <button class="tetris-drop" data-tetris-control="hard_drop" type="button">硬降</button>
+          </div>
+          <div class="tetris-key-hint">键盘：← → 移动，↓ 下落一格，↑ / D 顺时针，A 逆时针，空格硬降</div>
+        </section>
 
-    function resultText(data) {
-      if (!data || !data.terminal) return "";
-      if (data.winner === "draw") return "平局！";
-      const loser = data.winner === "black" ? "white" : "black";
-      return `${playerWithActor(data, data.winner)}胜，${playerWithActor(data, loser)}负！`;
-    }
+        <section class="tetris-center-panel" aria-label="双方独立发牌信息">
+          <div class="tetris-versus">VS</div>
+          <div class="tetris-dual-preview">
+            <div class="tetris-next-box">
+              <span>我的下一块</span>
+              <div class="tetris-preview" id="tetrisHumanNextPreview" aria-label="我的下一块预览"></div>
+              <div class="tetris-current-name" id="tetrisHumanPieceNames">当前 — · 下一块 —</div>
+            </div>
+            <div class="tetris-next-box">
+              <span>电脑下一块</span>
+              <div class="tetris-preview" id="tetrisComputerNextPreview" aria-label="电脑下一块预览"></div>
+              <div class="tetris-current-name" id="tetrisComputerPieceNames">当前 — · 下一块 —</div>
+            </div>
+          </div>
+          <div class="tetris-sequence-row">
+            <div class="tetris-sequence-label">我的近期序列</div>
+            <div class="tetris-sequence" id="tetrisHumanSequence"></div>
+          </div>
+          <div class="tetris-sequence-row">
+            <div class="tetris-sequence-label">电脑近期序列</div>
+            <div class="tetris-sequence" id="tetrisComputerSequence"></div>
+          </div>
+          <div class="tetris-round-message" id="tetrisRoundMessage">移动高亮方块选择最终落点</div>
+        </section>
 
-    function resultHistoryLines(data) {
-      if (!data || !data.terminal) return [];
-      if (data.winner === "draw") {
-        return [
-          `${playerWithActor(data, "black")}平`,
-          `${playerWithActor(data, "white")}平`,
-        ];
-      }
-      const loser = data.winner === "black" ? "white" : "black";
-      return [
-        `${playerWithActor(data, data.winner)}胜`,
-        `${playerWithActor(data, loser)}负`,
-      ];
-    }
+        <section class="tetris-lane">
+          <div class="tetris-lane-head">
+            <strong>玩家 AI 棋盘</strong>
+            <span id="tetrisAiState">独立下落中</span>
+          </div>
+          <div class="tetris-board" id="tetrisComputerBoard" aria-label="玩家 AI 的俄罗斯方块棋盘"></div>
+          <div class="tetris-stats">
+            <div class="tetris-stat"><span>得分</span><strong id="tetrisComputerScore">0</strong></div>
+            <div class="tetris-stat"><span>消行</span><strong id="tetrisComputerLines">0</strong></div>
+            <div class="tetris-stat"><span>方块</span><strong id="tetrisComputerPieces">0</strong></div>
+          </div>
+          <div class="tetris-result" id="tetrisResult"></div>
+        </section>
+      </div>
+    </section>
 
-    function abortThinking() {
-      if (turnController) {
-        turnController.abort();
-        turnController = null;
-      }
-    }
+    <aside class="tetris-side">
+      <section class="section">
+        <button class="primary" id="tetrisNewGame" type="button">重新开始</button>
+        <button id="backTetrisDifficulty" type="button">重新选发牌难度</button>
+      </section>
 
-    function render(data) {
-      game = data;
-      sessionStorage.setItem("othello_session", data.session_id);
-      if (data.difficulty) {
-        selectedDifficulty = data.difficulty;
-      }
-      updateGameTitle(data.difficulty);
-      statusEl.textContent = statusText(data);
-      resultEl.textContent = resultText(data);
-      blackScoreEl.textContent = data.black;
-      whiteScoreEl.textContent = data.white;
-      stepEl.disabled = busy || data.mode !== "ai_vs_ai" || data.terminal;
+      <section class="section">
+        <div class="label">当前发牌</div>
+        <div class="tetris-engine-note" id="tetrisDealerInfo">正在读取发牌设置…</div>
+      </section>
 
-      boardEl.innerHTML = "";
-      const legal = new Set(data.legal);
-      const lastMove = data.last_move && !data.last_move.pass ? data.last_move : null;
-      const lastMoveAction = lastMove ? pointAction(lastMove) : null;
-      const flippedActions = new Set((lastMove?.flips || []).map(pointAction));
-      const canHumanMove = isHumanTurn(data) && !busy;
-      for (let row = 0; row < 8; row++) {
-        for (let col = 0; col < 8; col++) {
-          const action = cellAction(row, col);
-          const cell = document.createElement("button");
-          cell.className = "cell";
-          cell.type = "button";
-          cell.disabled = true;
-          if (legal.has(action) && canHumanMove) {
-            cell.classList.add("legal");
-            cell.disabled = false;
-            cell.addEventListener("click", () => playMove(row, col));
-          }
-          if (flippedActions.has(action)) {
-            cell.classList.add("flipped");
-          }
-          if (action === lastMoveAction) {
-            cell.classList.add("last-move");
-          }
-          const value = data.board[row][col];
-          if (value !== 0) {
-            const disc = document.createElement("div");
-            disc.className = `disc ${value === 1 ? "black" : "white"}`;
-            cell.appendChild(disc);
-          }
-          boardEl.appendChild(cell);
-        }
-      }
+      <section class="section">
+        <div class="label">电脑玩家</div>
+        <div class="tetris-engine-note" id="tetrisPlayerInfo">正在加载玩家 AI…</div>
+      </section>
 
-      historyEl.innerHTML = "";
-      for (const move of data.history || []) {
-        const item = document.createElement("div");
-        const player = playerLabel(move.player);
-        const actor = actorLabel(move.actor);
-        const prefix = player ? `${player}（${actor}）` : actor;
-        item.textContent = move.pass
-          ? `${prefix}：跳过（无有效落子位置）`
-          : `${prefix}：（${move.row + 1}，${move.col + 1}）`;
-        historyEl.appendChild(item);
-      }
-      for (const line of resultHistoryLines(data)) {
-        const item = document.createElement("div");
-        item.className = "history-result";
-        item.textContent = line;
-        historyEl.appendChild(item);
-      }
-    }
+      <section class="section">
+        <div class="label">下落速度</div>
+        <div class="tetris-engine-note" id="tetrisSpeedInfo">双方当前每 1.0 秒下落一格</div>
+        <ol class="tetris-help">
+          <li>第 1–2,000 块：我 1.0 秒 · 电脑 0.25 秒/格</li>
+          <li>第 2,001–4,000 块：我 0.8 秒 · 电脑 0.20 秒/格</li>
+          <li>第 4,001–6,000 块：我 0.6 秒 · 电脑 0.15 秒/格</li>
+          <li>第 6,001–8,000 块：我 0.4 秒 · 电脑 0.10 秒/格</li>
+          <li>第 8,001–10,000 块：我 0.2 秒 · 电脑 0.05 秒/格</li>
+        </ol>
+      </section>
 
-    async function api(path, options = {}) {
-      const response = await fetch(path, {
-        headers: {"Content-Type": "application/json"},
-        ...options,
-      });
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text);
-      }
-      return response.json();
-    }
+      <section class="section">
+        <div class="label">分数说明</div>
+        <div class="tetris-score-guide">
+          <div class="tetris-score-card">
+            <strong>普通消行</strong>
+            <span>不消行 0 分 · 1 行 100 分<br>2 行 300 分 · 3 行 500 分 · 4 行 800 分</span>
+          </div>
+          <div class="tetris-score-card">
+            <strong>完整 T-Spin</strong>
+            <span>不消行 400 分 · 1 行 800 分<br>2 行 1,200 分 · 3 行 1,600 分</span>
+          </div>
+          <div class="tetris-score-card">
+            <strong>Mini T-Spin</strong>
+            <span>不消行 100 分 · 1 行 200 分 · 2 行 400 分</span>
+          </div>
+          <div class="tetris-score-card">
+            <strong>Back-to-Back（连续高难消行）</strong>
+            <span>连续完成四消或带消行的 T-Spin，从第二次开始基础分 ×1.5：四消 1,200；完整 T-Spin 1/2/3 行为 1,200/1,800/2,400；Mini 1/2 行为 300/600。</span>
+          </div>
+          <div class="tetris-score-card">
+            <strong>Combo（连续消行）</strong>
+            <span>第一次消行不加分；连续第 2/3/4 次分别 +50/+100/+150 分。通式为“连续次数 − 1”×50；出现一次不消行就会中断。</span>
+          </div>
+        </div>
+        <ul class="tetris-score-notes">
+          <li><strong>T-Spin：</strong>T 方块以旋转作为锁定前最后一个有效动作，并且旋转中心周围四个角中至少三个被方块或边界占据。</li>
+          <li><strong>Mini T-Spin：</strong>满足 T-Spin 的三角占位条件，但未满足完整 T-Spin 的正面双角等判定条件。</li>
+          <li><strong>Tetris／四消：</strong>一次同时消除四行。</li>
+          <li><strong>最终得分：</strong>基础分先计算 Back-to-Back，再加 Combo 奖励。任何不消行的落子都不享受 1.5 倍加成，但也不会打断已有 Back-to-Back。</li>
+          <li>当前规则没有软降、硬降和全清额外分数。</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
 
-    async function requestAiStep(token) {
-      const controller = new AbortController();
-      turnController = controller;
-      try {
-        const data = await api(`/api/games/${game.session_id}/step`, {
-          method: "POST",
-          signal: controller.signal,
-        });
-        return token === gameToken ? data : null;
-      } catch (error) {
-        if (error.name === "AbortError") return null;
-        throw error;
-      } finally {
-        if (turnController === controller) {
-          turnController = null;
-        }
-      }
-    }
-
-    async function continueAutoPlay(token = gameToken) {
-      while (token === gameToken && shouldAutoStep(game)) {
-        busy = true;
-        render(game);
-        statusEl.textContent = game.legal.length === 1 && game.legal[0] === PASS_ACTION
-          ? "无棋可下，自动跳过..."
-          : "电脑思考中...";
-        const data = await requestAiStep(token);
-        if (!data || token !== gameToken) return;
-        render(data);
-        await delay(220);
-      }
-      if (token === gameToken) {
-        busy = false;
-        render(game);
-      }
-    }
-
-    async function newGame() {
-      const token = ++gameToken;
-      abortThinking();
-      busy = true;
-      showView("game");
-      updateGameTitle();
-      resultEl.textContent = "";
-      statusEl.textContent = "正在开局...";
-      try {
-        const data = await api("/api/games", {
-          method: "POST",
-          body: JSON.stringify({mode: modeEl.value, difficulty: selectedDifficulty}),
-        });
-        if (token !== gameToken) return;
-        busy = false;
-        render(data);
-        await continueAutoPlay(token);
-      } catch (error) {
-        if (token !== gameToken || error.name === "AbortError") return;
-        busy = false;
-        statusEl.textContent = error.message;
-      }
-    }
-
-    async function playMove(row, col) {
-      if (!game || busy || !isHumanTurn(game)) return;
-      const token = gameToken;
-      busy = true;
-      render(game);
-      try {
-        statusEl.textContent = "正在落子...";
-        const data = await api(`/api/games/${game.session_id}/move`, {
-          method: "POST",
-          body: JSON.stringify({row, col}),
-        });
-        if (token !== gameToken) return;
-        render(data);
-        await delay(220);
-        await continueAutoPlay(token);
-      } catch (error) {
-        if (token !== gameToken) return;
-        busy = false;
-        render(game);
-        statusEl.textContent = error.message;
-      }
-    }
-
-    async function stepAI() {
-      if (!game || busy) return;
-      const token = gameToken;
-      busy = true;
-      render(game);
-      statusEl.textContent = "电脑思考中...";
-      try {
-        const data = await requestAiStep(token);
-        if (!data || token !== gameToken) return;
-        busy = false;
-        render(data);
-      } catch (error) {
-        if (token !== gameToken) return;
-        busy = false;
-        statusEl.textContent = error.message;
-      }
-    }
-
-    function leaveGame(nextView) {
-      ++gameToken;
-      abortThinking();
-      busy = false;
-      showView(nextView);
-    }
-
-    openOthelloEl.addEventListener("click", () => showView("difficulty"));
-    backHomeEl.addEventListener("click", () => leaveGame("hub"));
-    backDifficultyEl.addEventListener("click", () => leaveGame("difficulty"));
-    for (const button of difficultyButtons) {
-      button.addEventListener("click", () => {
-        selectedDifficulty = button.dataset.difficulty || "hard";
-        updateGameTitle();
-        newGame().catch((error) => {
-          statusEl.textContent = error.message;
-        });
-      });
-    }
-    newGameEl.addEventListener("click", () => {
-      newGame().catch((error) => {
-        statusEl.textContent = error.message;
-      });
-    });
-    stepEl.addEventListener("click", stepAI);
-    updateGameTitle();
-    loadModelInfo();
-    showView("hub");
-  </script>
+  <script type="module" src="/static/main.js?v=20260906-4"></script>
 </body>
 </html>

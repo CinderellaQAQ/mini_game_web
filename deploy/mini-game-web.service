@@ -6,12 +6,21 @@ After=network.target
 Type=simple
 WorkingDirectory=/opt/mini_game_web
 Environment=OTHELLO_PROJECT=/opt/othello
-Environment=PYTHONPATH=/opt/othello
-Environment=MODEL=/opt/othello/runs/othello/models/final.pt
-Environment=DEVICE=cuda
+Environment=DAVINCI_PROJECT=/opt/DaVinciCode
+Environment=TETRIS_PROJECT=/opt/Tetris
+Environment=PYTHONPATH=/opt/othello:/opt/DaVinciCode:/opt/Tetris
+Environment=OTHELLO_MODEL=/opt/othello/runs/othello/models/final.pt
+Environment=OTHELLO_DEVICE=cuda
+Environment=DAVINCI_EASY_MODEL=
+Environment=DAVINCI_HARD_MODEL=
+Environment=DAVINCI_DEVICE=cpu
+Environment=TETRIS_PLAYER_MODEL=/opt/Tetris/runs/player_ai_v1/best.pt
+Environment=TETRIS_DEALER_BAG_MODEL=
+Environment=TETRIS_DEALER_UNRESTRICTED_MODEL=
+Environment=TETRIS_DEVICE=cpu
 Environment=HOST=127.0.0.1
 Environment=PORT=8000
-ExecStart=/opt/mini_game_web/.venv/bin/python -m mini_game_web.server --model ${MODEL} --device ${DEVICE} --host ${HOST} --port ${PORT}
+ExecStart=/opt/mini_game_web/.venv/bin/python -m mini_game_web.server --othello-model ${OTHELLO_MODEL} --othello-device ${OTHELLO_DEVICE} --davinci-easy-model=${DAVINCI_EASY_MODEL} --davinci-hard-model=${DAVINCI_HARD_MODEL} --davinci-device ${DAVINCI_DEVICE} --tetris-player-model ${TETRIS_PLAYER_MODEL} --tetris-dealer-bag-model=${TETRIS_DEALER_BAG_MODEL} --tetris-dealer-unrestricted-model=${TETRIS_DEALER_UNRESTRICTED_MODEL} --tetris-device ${TETRIS_DEVICE} --host ${HOST} --port ${PORT}
 Restart=always
 RestartSec=3
 
